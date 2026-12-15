@@ -6,4 +6,6 @@ set(CMAKE_CXX_STANDARD 14)
 add_executable(Taller3_ElliotBravo_NicolasDiaz
         datos/articulos.txt
         datos/enlaces.txt
-        src/main.cpp)
+        src/main.cpp
+        src/Articulos.h
+        src/Articulos.cpp)
