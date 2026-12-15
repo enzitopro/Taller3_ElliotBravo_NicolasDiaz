@@ -14,4 +14,6 @@ add_executable(Taller3_ElliotBravo_NicolasDiaz
         src/ListaAdyacencia.h
         src/ListaAdyacencia.cpp
         src/MatrizAdyacencia.h
-        src/MatrizAdyacencia.cpp)
+        src/MatrizAdyacencia.cpp
+        src/ListaArcos.h
+        src/ListaArcos.cpp)
