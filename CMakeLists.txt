@@ -8,4 +8,6 @@ add_executable(Taller3_ElliotBravo_NicolasDiaz
         datos/enlaces.txt
         src/main.cpp
         src/Articulos.h
-        src/Articulos.cpp)
+        src/Articulos.cpp
+        src/Grafo.h
+        src/Grafo.cpp)
