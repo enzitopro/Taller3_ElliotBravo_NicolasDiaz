@@ -5,9 +5,6 @@
 #ifndef TALLER3_ELLIOTBRAVO_NICOLASDIAZ_ARTICULOS_H
 #define TALLER3_ELLIOTBRAVO_NICOLASDIAZ_ARTICULOS_H
 
-#endif //TALLER3_ELLIOTBRAVO_NICOLASDIAZ_ARTICULOS_H
-
-
 #include <string>
 #include <unordered_map>
 #include <vector>

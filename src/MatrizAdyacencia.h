@@ -6,7 +6,6 @@
 #define TALLER3_ELLIOTBRAVO_NICOLASDIAZ_MATRIZADYACENCIA_H
 #include "Grafo.h"
 
-#endif //TALLER3_ELLIOTBRAVO_NICOLASDIAZ_MATRIZADYACENCIA_H
 
 
 // matriz[u][v] ) 1 su exuste el arco u->v, 0 si no
