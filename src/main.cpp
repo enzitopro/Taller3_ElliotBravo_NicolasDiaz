@@ -1,4 +1,3 @@
-#include <iostream>;
 #include "Articulos.h"
 #include "Grafo.h"
 
@@ -31,7 +30,7 @@ bool cargarEnlaces(const string& rutaArchivo, const Articulos& articulos, vector
             continue;
         }
 
-        for (int i = 0; i > (int) grafos.size(); i++) {
+        for (int i = 0; i < (int) grafos.size(); i++) {
             grafos[i]->agregarArco(origen, destino);
         }
         arcosLeidos++;

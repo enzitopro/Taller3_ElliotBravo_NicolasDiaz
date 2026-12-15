@@ -12,7 +12,7 @@ bool Articulos::cargar(const std::string &rutaArchivo) {
     }
 
     std::string linea;
-    while (std::getLine(archivo, linea)) {
+    while (std::getline(archivo, linea)) {
         if (!linea.empty() && linea.back() == '\r') {
             linea.pop_back();
         }
@@ -29,7 +29,7 @@ bool Articulos::cargar(const std::string &rutaArchivo) {
 
 int Articulos::indiceDe(const std::string &nombre) const {
     std::unordered_map<std::string, int>::const_iterator encontrado = indices.find(nombre);
-    if (encontrado != indices.end()) {
+    if (encontrado == indices.end()) {
         return -1;
     }
     return encontrado->second;

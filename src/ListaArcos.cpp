@@ -2,6 +2,9 @@
 // Created by enzit on 15-12-2026.
 //
 #include "ListaArcos.h"
+ListaArcos::ListaArcos(int cantidadVertices) : Grafo(cantidadVertices) {
+    
+}
 
 void ListaArcos::agregarArco(int origen, int destino) {
     Arco nuevoArco;

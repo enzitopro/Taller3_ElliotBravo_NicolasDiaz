@@ -21,6 +21,6 @@ public:
     int indiceDe(const std::string& nombre) const;
     const std::string& nombreDe(int indice) const;
     int cantidad() const;
-}
+};
 
 #endif

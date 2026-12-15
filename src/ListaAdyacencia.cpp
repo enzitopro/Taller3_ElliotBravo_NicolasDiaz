@@ -9,7 +9,7 @@ ListaAdyacencia::ListaAdyacencia(int cantidadVertices) : Grafo(cantidadVertices)
 }
 
 void ListaAdyacencia::agregarArco(int origen, int destino) {
-    lista[origen].push_back(destino;
+    lista[origen].push_back(destino);
 }
 
 void ListaAdyacencia::obtenerVecinos(int u, std::vector<int> &vecinos) const {
@@ -19,6 +19,6 @@ void ListaAdyacencia::obtenerVecinos(int u, std::vector<int> &vecinos) const {
     }
 }
 
-std::string ListaAdyacencia::toString() const {
+std::string ListaAdyacencia::nombreRepresentacion() const {
     return "Lista ady.";
 }

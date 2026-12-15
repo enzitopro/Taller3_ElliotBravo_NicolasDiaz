@@ -1,19 +1,19 @@
-cmake_minimum_required(VERSION 4.4)
+cmake_minimum_required(VERSION 3.16)
 project(Taller3_ElliotBravo_NicolasDiaz)
 
 set(CMAKE_CXX_STANDARD 14)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -O2")
 
 add_executable(Taller3_ElliotBravo_NicolasDiaz
-        datos/articulos.txt
-        datos/enlaces.txt
         src/main.cpp
-        src/Articulos.h
         src/Articulos.cpp
-        src/Grafo.h
         src/Grafo.cpp
-        src/ListaAdyacencia.h
         src/ListaAdyacencia.cpp
-        src/MatrizAdyacencia.h
         src/MatrizAdyacencia.cpp
-        src/ListaArcos.h
-        src/ListaArcos.cpp)
+        src/ListaArcos.cpp
+)
+
+file(COPY ${CMAKE_SOURCE_DIR}/datos DESTINATION
+${CMAKE_BINARY_DIR})
