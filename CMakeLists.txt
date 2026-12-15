@@ -10,4 +10,6 @@ add_executable(Taller3_ElliotBravo_NicolasDiaz
         src/Articulos.h
         src/Articulos.cpp
         src/Grafo.h
-        src/Grafo.cpp)
+        src/Grafo.cpp
+        src/ListaAdyacencia.h
+        src/ListaAdyacencia.cpp)
