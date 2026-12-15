@@ -1,0 +1,9 @@
+cmake_minimum_required(VERSION 4.4)
+project(Taller3_ElliotBravo_NicolasDiaz)
+
+set(CMAKE_CXX_STANDARD 14)
+
+add_executable(Taller3_ElliotBravo_NicolasDiaz
+        datos/articulos.txt
+        datos/enlaces.txt
+        src/main.cpp)
