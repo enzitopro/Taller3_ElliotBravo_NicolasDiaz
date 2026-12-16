@@ -154,7 +154,7 @@ void correrExperimentos(const vector<Grafo*>& grafos, const Articulos& articulos
         }
         for (int i = 0; i < grafos.size(); i++) {
             int clics;
-            double tiempo=medirTiempo(true,*grafos[i], origen,destino,clics);
+            double tiempo=medirTiempo(false,*grafos[i], origen,destino,clics);
             cout << "DFS " << grafos[i]->nombreRepresentacion() << ": ";
             if (clics==-1) {
                 cout << "Sin camino";

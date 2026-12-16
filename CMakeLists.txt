@@ -9,6 +9,7 @@ set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -O2")
 add_executable(Taller3_ElliotBravo_NicolasDiaz
         src/main.cpp
         src/Articulos.cpp
+        src/Busqueda.cpp
         src/Grafo.cpp
         src/ListaAdyacencia.cpp
         src/MatrizAdyacencia.cpp
