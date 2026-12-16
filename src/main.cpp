@@ -50,10 +50,9 @@ bool cargarEnlaces(const string& rutaArchivo, const Articulos& articulos, vector
     return true;
 }
 void imprimirCamino(const ResultadoBusqueda& res, const Articulos& articulos) {
-    for (int i = 0; i < (int) res.camino.size(); i++) {
-        if (i >0) {
-            cout << res.camino[i] << " " << endl;
-        }
+    cout << articulos.nombreDe(res.camino[0]);
+    for (int i = 1; i < (int) res.camino.size(); i++) {
+        cout << " -> " << articulos.nombreDe(res.camino[i]) << endl;
     }
 }
 void caminoAEligir(const Grafo& grafo, const Articulos& articulos) {
@@ -86,9 +85,9 @@ if (!resBfs.encontrado) {
     cout << "Error camino no existe" << endl;
     return;
 }
-    cout << "BFS" << resBfs.clics() << "Clics" << endl;
+    cout << "BFS (" << resBfs.clics() << " Clics)" << endl;
     imprimirCamino(resBfs, articulos);
-    cout << "DFS: " << resDfs.clics() << "Clics" << endl;
+    cout << "DFS  (" << resDfs.clics() << " Clics)" << endl;
     imprimirCamino(resDfs, articulos);
 
 
@@ -125,11 +124,36 @@ int main() {
     }
     cout << "Articulos cargados " << articulos.cantidad() << endl;
     int cantidad=articulos.cantidad();
+    int seleccion =0;
+    while (seleccion <1 || seleccion >5 ) {
+        cout<< "=== MENU DE CREACION ===" << endl;
+        cout << "1. Todas" << endl
+        << "2. Solo Matriz de adyacencia " << endl
+        << "3. Solo lista de arcos " << endl
+        << "4. Solo lista de adyacencia " << endl
+        << "Seleccionar opcion: ";
+        cin >> seleccion;
+        if (cin.fail()) {
+            cin.clear();
+            cin.ignore(1000, '\n');
+            cout << "Opcion invalida" << endl;
+            continue;
+        }
+    }
     vector<Grafo*> grafos;
-    grafos.push_back(new MatrizAdyacencia(cantidad));
-    grafos.push_back(new ListaArcos(cantidad));
-    grafos.push_back(new ListaAdyacencia(cantidad));
 
+    if (seleccion == 1 || seleccion == 2) {
+        grafos.push_back(new MatrizAdyacencia(cantidad));
+    }
+    if (seleccion == 1 || seleccion == 3){
+        grafos.push_back(new ListaArcos(cantidad));
+    }
+    if (seleccion == 1 || seleccion == 4){
+    grafos.push_back(new ListaAdyacencia(cantidad));
+}
+    if (seleccion !=1 ) {
+        cout << "Creado" << endl;
+    }
     if (!cargarEnlaces("datos/enlaces.txt", articulos, grafos)) {
         cout << "Error al abrir datos "<< endl;
         return 1;
@@ -158,8 +182,11 @@ int main() {
                 }
                 break;
             case 2:
+                break;
         }
     }
+
+
 
 
 
@@ -179,4 +206,3 @@ int main() {
     }
     return 0;
 }
-
