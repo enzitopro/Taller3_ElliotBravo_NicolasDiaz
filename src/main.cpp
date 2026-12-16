@@ -1,3 +1,5 @@
+#include <chrono>
+
 #include "Articulos.h"
 #include "Grafo.h"
 
@@ -89,6 +91,29 @@ if (!resBfs.encontrado) {
 
 
 }
+void medirTiempo(bool usarBfs, const Grafo& grafo, int origen,int destino,int& clics) {
+        double total=0;
+    for (int i = 0; i < repeticiones; i++) {
+        chrono::steady_clock::time_point start = chrono::steady_clock::now();
+        ResultadoBusqueda res;
+
+        if (if usarBfs) {
+            res = Busqueda::bfs(grafo,origen,destino);
+        }else
+        {
+            res = Busqueda::dfs(grafo,origen,destino);
+        }
+
+        chrono::steady_clock::time_point end = chrono::steady_clock::now();
+        total=total+chrono::duration_cast<chrono::microseconds>(end-start).count();
+        clics=res.clics();
+
+    }
+    return total/repeticiones;
+
+
+
+}
 
 int main() {
     Articulos articulos;
@@ -112,8 +137,5 @@ int main() {
         delete grafos[i];
     }
     return 0;
-
-
-
-
+    
 }
