@@ -44,6 +44,55 @@ Taller3_ElliotBravo_NicolasDiaz/
 
 La herencia tiene un propósito real: sin ella habría que escribir BFS y DFS tres veces, una por representación.
 
+## Documentación de funciones
+
+### `Articulos` (Articulos.h/.cpp)
+| Función | Descripción |
+|---|---|
+| `bool cargar(const string& rutaArchivo)` | Lee `articulos.txt`, guarda cada nombre en el vector `nombres` y su posición en el mapa `indices`. Devuelve `false` si no puede abrir el archivo. |
+| `int indiceDe(const string& nombre) const` | Devuelve el índice (vértice) del artículo, o `-1` si no existe. |
+| `const string& nombreDe(int indice) const` | Devuelve el nombre del artículo con ese índice. |
+| `int cantidad() const` | Cantidad de artículos cargados (n = 4.604). |
+
+### `Grafo` (Grafo.h/.cpp, clase abstracta)
+| Función | Descripción |
+|---|---|
+| `Grafo(int cantidadVertices)` | Guarda la cantidad de vértices. |
+| `int getCantidadVertices() const` | Devuelve la cantidad de vértices. |
+| `virtual void agregarArco(int origen, int destino) = 0` | Agrega el arco dirigido origen → destino. |
+| `virtual void obtenerVecinos(int u, vector<int>& vecinos) const = 0` | Deja en `vecinos` todos los v tales que existe el arco u → v. Es la única operación que usan BFS y DFS. |
+| `virtual string nombreRepresentacion() const = 0` | Nombre de la representación, para imprimir resultados. |
+| `virtual ~Grafo()` | Destructor virtual, para liberar bien los hijos a través de un `Grafo*`. |
+
+### `MatrizAdyacencia`, `ListaAdyacencia`, `ListaArcos`
+Las tres implementan los métodos de `Grafo`; cambia cómo guardan los arcos y cuánto cuesta `obtenerVecinos`:
+
+| Clase | Guarda | `agregarArco` | `obtenerVecinos(u)` |
+|---|---|---|---|
+| `MatrizAdyacencia` | `vector<vector<char>>` de n × n | marca `matriz[origen][destino] = 1`, O(1) | recorre toda la fila u, O(n) |
+| `ListaAdyacencia` | `vector<vector<int>>`, un vector de destinos por vértice | `push_back` del destino en `lista[origen]`, O(1) | copia `lista[u]`, O(grado de u) |
+| `ListaArcos` | `vector<Arco>` con pares {origen, destino} | `push_back` del arco, O(1) | revisa todos los arcos y toma los que salen de u, O(m) |
+
+### `Busqueda` (Busqueda.h/.cpp)
+| Función | Descripción |
+|---|---|
+| `static ResultadoBusqueda bfs(const Grafo& gr, int origen, int destino)` | Búsqueda en anchura con `queue`. Marca visitado al encolar y guarda el `padre` de cada vértice. Encuentra el camino con menos clics. |
+| `static ResultadoBusqueda dfs(const Grafo& gr, int origen, int destino)` | Búsqueda en profundidad iterativa con `stack`. Marca visitado al desapilar y guarda el `padre`. Encuentra un camino, no necesariamente el más corto. |
+| `static vector<int> reconstruirCamino(const vector<int>& padre, int origen, int destino)` | (privada) Sigue `padre` desde el destino hasta el origen y lo da vuelta. |
+| `int ResultadoBusqueda::clics() const` | Largo del camino en clics (`camino.size() - 1`), o `-1` si no se encontró. |
+
+`ResultadoBusqueda` contiene `bool encontrado` y `vector<int> camino` (índices desde el origen hasta el destino).
+
+### `main.cpp`
+| Función | Descripción |
+|---|---|
+| `bool cargarEnlaces(const string& ruta, const Articulos& articulos, vector<Grafo*>& grafos)` | Lee `enlaces.txt` y agrega cada arco a todas las representaciones construidas. Ignora arcos con artículos desconocidos. |
+| `void imprimirCamino(const ResultadoBusqueda& res, const Articulos& articulos)` | Imprime el camino con nombres: `A -> B -> C`. |
+| `void caminoAEligir(const Grafo& grafo, const Articulos& articulos)` | Pide origen y destino por consola y muestra el camino y los clics de BFS y DFS. |
+| `double medirTiempo(bool usarBfs, const Grafo& grafo, int origen, int destino, int& clics)` | Ejecuta BFS o DFS 10 veces, mide solo la búsqueda con `chrono::steady_clock` y devuelve el promedio en ms. |
+| `void correrExperimentos(const vector<Grafo*>& grafos, const Articulos& articulos)` | Corre los 11 pares del enunciado (el 11 se pide por consola) con BFS y DFS en cada representación e imprime clics y tiempo. |
+| `int main()` | Carga los artículos, muestra el menú de creación, construye las representaciones elegidas, carga los enlaces y muestra el menú principal. Al salir libera los grafos. |
+
 ## Requisitos
 
 - Compilador C++14 o superior (g++, clang o MSVC)
