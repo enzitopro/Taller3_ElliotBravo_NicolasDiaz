@@ -69,9 +69,11 @@ void caminoAEligir(const Grafo& grafo, const Articulos& articulos) {
 
     if (origen == -1) {
         cout << "Error: no encontrado origen" <<    endl;
+        return;
     }
     if (destino == -1 ) {
         cout << "Error destino no existe" << endl;
+        return;
     }
 
 
@@ -94,7 +96,7 @@ if (!resBfs.encontrado) {
 double medirTiempo(bool usarBfs, const Grafo& grafo, int origen,int destino,int& clics) {
         double total=0;
     for (int i = 0; i < repeticiones; i++) {
-        chrono::steady_clock::time_point start = chrono::steady_clock::now();
+        chrono::steady_clock::time_point inicio = chrono::steady_clock::now();
         ResultadoBusqueda res;
 
         if (usarBfs) {
@@ -104,8 +106,8 @@ double medirTiempo(bool usarBfs, const Grafo& grafo, int origen,int destino,int&
             res = Busqueda::dfs(grafo,origen,destino);
         }
 
-        chrono::steady_clock::time_point end = chrono::steady_clock::now();
-        total=total+chrono::duration_cast<chrono::microseconds>(end-start).count();
+        chrono::steady_clock::time_point fin = chrono::steady_clock::now();
+        total+= chrono::duration<double, milli>(fin - inicio).count();
         clics=res.clics();
 
     }
@@ -122,7 +124,7 @@ int main() {
         return 1;
     }
     cout << "Articulos cargados " << articulos.cantidad() << endl;
-   int cantidad=articulos.cantidad();
+    int cantidad=articulos.cantidad();
     vector<Grafo*> grafos;
     grafos.push_back(new MatrizAdyacencia(cantidad));
     grafos.push_back(new ListaArcos(cantidad));
@@ -133,7 +135,7 @@ int main() {
         return 1;
 
     }
-    int opcion;
+    int opcion=0;
     while (opcion != 3) {
         cout<< "=== MENU ===" << endl;
         cout << "1. Consultar Caminos" << endl
@@ -145,12 +147,19 @@ int main() {
             cin.clear();
             cin.ignore(1000, '\n');
             cout << "Opcion invalida" << endl;
+            continue;
+        }
+        switch (opcion) {
+            case 1:
+                if (grafos.empty()) {
+                    cout << "No hay"<< endl;
+                }else {
+                    caminoAEligir(*grafos[grafos.size()-1],articulos);
+                }
+                break;
+            case 2:
         }
     }
-
-
-
-
 
 
 
@@ -169,5 +178,5 @@ int main() {
         delete grafos[i];
     }
     return 0;
-    
 }
+
