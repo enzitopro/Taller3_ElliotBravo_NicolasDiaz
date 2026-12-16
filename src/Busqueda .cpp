@@ -91,7 +91,7 @@ ResultadoBusqueda Busqueda::dfs(const Grafo &grafo, int origen, int destino) {
             continue;
         }
         visitado[delante] = true;
-        if (visitado == destino) {
+        if (delante == destino) {
             res.encontrado = true;
             res.camino= reconstruirCamino(padre,origen,delante);
             return res;
@@ -105,7 +105,7 @@ ResultadoBusqueda Busqueda::dfs(const Grafo &grafo, int origen, int destino) {
 
             }
         }
-        
+
     }
     return res;
 
