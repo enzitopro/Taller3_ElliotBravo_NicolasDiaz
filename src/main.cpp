@@ -52,8 +52,10 @@ bool cargarEnlaces(const string& rutaArchivo, const Articulos& articulos, vector
 void imprimirCamino(const ResultadoBusqueda& res, const Articulos& articulos) {
     cout << articulos.nombreDe(res.camino[0]);
     for (int i = 1; i < (int) res.camino.size(); i++) {
-        cout << " -> " << articulos.nombreDe(res.camino[i]) << endl;
+        cout << " -> " << articulos.nombreDe(res.camino[i]);
     }
+    cout << endl;
+
 }
 void caminoAEligir(const Grafo& grafo, const Articulos& articulos) {
     string nombreOrigen;
@@ -115,6 +117,45 @@ double medirTiempo(bool usarBfs, const Grafo& grafo, int origen,int destino,int&
 
 
 }
+void correrExperimentos(const vector<Grafo*>& grafos, const Articulos& articulos) {
+    string origenes[11]={
+        "Isaac_Newton", "Easter_Island", "Linux", "Toy_Story","Google", "Vampire", "Scheme_programming_language","Guitar", "Color_Graphics_Adapter","Chile", ""
+    };
+    string destinos[11]={
+        "The_Simpsons", "Star_Wars","Toy_Story","Linux","Vampire","Google","Black_panther","AC_DC","Computer","Chile",""
+    };
+    cout << "Par 11 - origen: ";
+    cin >> origenes[10];
+    cout << "Par 11 - destino: ";
+    cin >> destinos[10];
+
+    for (int par= 0; par < 11; par++) {
+        int origen=articulos.indiceDe(origenes[par]);
+        int destino=articulos.indiceDe(destinos[par]);
+
+        cout << "Par" << par + 1 << ": " << origenes[par] << "->" << destinos[par] << endl;
+        if (origen == -1 || destino == -1) {
+            cout << "Articulo no encontrado" << endl;
+            continue;
+        }
+
+        for (int i =0; i < grafos.size(); i++) {
+            int clics;
+            double tiempo=medirTiempo(true,*grafos[i], origen,destino,clics);
+            cout << "BFS " << grafos[i]->nombreRepresentacion() << ": " << clics << " clics "<< tiempo << " ms" << endl;
+        }
+        for (int i = 0; i < grafos.size(); i++) {
+            int clics;
+            double tiempo=medirTiempo(false,*grafos[i], origen,destino,clics);
+            cout << "DFS " << grafos[i]->nombreRepresentacion() << ": " << clics << " clics "<< tiempo << " ms" << endl;
+
+
+        }
+    }
+
+
+    };
+
 
 int main() {
     Articulos articulos;
@@ -182,6 +223,11 @@ int main() {
                 }
                 break;
             case 2:
+                if (seleccion != 1) {
+                    cout << "opcion invalida, hay que construir todas" << endl;
+                }else {
+                    correrExperimentos(grafos,articulos);
+                }
                 break;
         }
     }
