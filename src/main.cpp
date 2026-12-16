@@ -84,7 +84,9 @@ void caminoAEligir(const Grafo& grafo, const Articulos& articulos) {
     cout << "Origen: " << nombreOrigen << " Destino: " << nombreDestino << endl;
 
 if (!resBfs.encontrado) {
-    cout << "Error camino no existe" << endl;
+    cout << "Error BFS: sin camino" << endl;
+    cout << "Error DFS: sin camino" << endl;
+
     return;
 }
     cout << "BFS (" << resBfs.clics() << " Clics)" << endl;
@@ -142,14 +144,24 @@ void correrExperimentos(const vector<Grafo*>& grafos, const Articulos& articulos
         for (int i =0; i < grafos.size(); i++) {
             int clics;
             double tiempo=medirTiempo(true,*grafos[i], origen,destino,clics);
-            cout << "BFS " << grafos[i]->nombreRepresentacion() << ": " << clics << " clics "<< tiempo << " ms" << endl;
+            cout << "BFS " << grafos[i]->nombreRepresentacion() << ": ";
+            if (clics==-1) {
+                cout << "Sin camino";
+            }else {
+               cout << clics << " clics ";
+            }
+            cout << ", " << tiempo << " ms" << endl;
         }
         for (int i = 0; i < grafos.size(); i++) {
             int clics;
-            double tiempo=medirTiempo(false,*grafos[i], origen,destino,clics);
-            cout << "DFS " << grafos[i]->nombreRepresentacion() << ": " << clics << " clics "<< tiempo << " ms" << endl;
-
-
+            double tiempo=medirTiempo(true,*grafos[i], origen,destino,clics);
+            cout << "DFS " << grafos[i]->nombreRepresentacion() << ": ";
+            if (clics==-1) {
+                cout << "Sin camino";
+            }else {
+                cout << clics << " clics ";
+            }
+            cout << ", " << tiempo << " ms" << endl;
         }
     }
 
@@ -172,6 +184,8 @@ int main() {
         << "2. Solo Matriz de adyacencia " << endl
         << "3. Solo lista de arcos " << endl
         << "4. Solo lista de adyacencia " << endl
+        << "5. Ninguna  " << endl
+
         << "Seleccionar opcion: ";
         cin >> seleccion;
         if (cin.fail()) {
