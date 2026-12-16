@@ -91,13 +91,13 @@ if (!resBfs.encontrado) {
 
 
 }
-void medirTiempo(bool usarBfs, const Grafo& grafo, int origen,int destino,int& clics) {
+double medirTiempo(bool usarBfs, const Grafo& grafo, int origen,int destino,int& clics) {
         double total=0;
     for (int i = 0; i < repeticiones; i++) {
         chrono::steady_clock::time_point start = chrono::steady_clock::now();
         ResultadoBusqueda res;
 
-        if (if usarBfs) {
+        if (usarBfs) {
             res = Busqueda::bfs(grafo,origen,destino);
         }else
         {
@@ -133,6 +133,38 @@ int main() {
         return 1;
 
     }
+    int opcion;
+    while (opcion != 3) {
+        cout<< "=== MENU ===" << endl;
+        cout << "1. Consultar Caminos" << endl
+        << "2. Medir tiempo" << endl
+        << "3. Salir" << endl
+        << "Seleccionar opcion: ";
+        cin >> opcion;
+        if (cin.fail()) {
+            cin.clear();
+            cin.ignore(1000, '\n');
+            cout << "Opcion invalida" << endl;
+        }
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     for (int i = 0; i < (int) grafos.size(); i++) {
         delete grafos[i];
     }
